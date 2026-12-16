@@ -14,6 +14,10 @@ output "agentregistry_registry_lookup_discovery_configuration" {
   description = "Map of discovery_configuration values across all agentregistry_registry_lookup, keyed the same as var.agentregistry_registry_lookup except keys with no discovery_configuration are omitted"
   value       = { for k, v in data.aws_agentregistry_registry.agentregistry_registry_lookup : k => v.discovery_configuration if v.discovery_configuration != null && length(v.discovery_configuration) > 0 }
 }
+output "agentregistry_registry_lookup_encryption_configuration" {
+  description = "Map of encryption_configuration values across all agentregistry_registry_lookup, keyed the same as var.agentregistry_registry_lookup except keys with no encryption_configuration are omitted"
+  value       = { for k, v in data.aws_agentregistry_registry.agentregistry_registry_lookup : k => v.encryption_configuration if v.encryption_configuration != null && length(v.encryption_configuration) > 0 }
+}
 output "agentregistry_registry_lookup_name" {
   description = "Map of name values across all agentregistry_registry_lookup, keyed the same as var.agentregistry_registry_lookup except keys with no name are omitted"
   value       = { for k, v in data.aws_agentregistry_registry.agentregistry_registry_lookup : k => v.name if v.name != null && length(v.name) > 0 }
